@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anthony DeVivo | Premier General Construction</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#064e3b', // Deep Green
+                        brandBlack: '#111827', // Greyish Black
+                        brandGray: '#374151', // Dark Slate for readability
+                        brandLight: '#fcfcfd', // Very Light Background
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .liquid-blob {
+            position: fixed;
+            z-index: -1;
+            filter: blur(80px);
+            opacity: 0.35;
+            border-radius: 50%;
+            animation: drift 25s infinite alternate ease-in-out;
+        }
+
+        @keyframes drift {
+            from { transform: translate(-10%, -10%) rotate(0deg) scale(1); }
+            to { transform: translate(15%, 15%) rotate(20deg) scale(1.1); }
+        }
+
+        .tile-shadow {
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .tile-shadow:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 35px 60px -15px rgba(6, 78, 59, 0.12);
+        }
+
+        .custom-shape-divider {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-brandLight text-brandBlack">
+
+    <div class="liquid-blob w-[500px] h-[500px] bg-emerald-200 top-0 left-0"></div>
+    <div class="liquid-blob w-[700px] h-[700px] bg-green-100 bottom-0 right-0" style="animation-delay: -10s;"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto glass rounded-full px-8 py-3 flex justify-between items-center shadow-2xl border-white/40">
+            <a href="#" class="flex items-center gap-3">
+                <img src="https://anthonydevivosgeneralconstruction.lovable.app/assets/logo-BYRwwn3X.png" alt="Logo" class="h-10 w-auto" onerror="this.src='https://placehold.co/200x80/064e3b/white?text=DeVivo+Const'">
+            </a>
+            
+            <div class="hidden md:flex gap-10 font-bold text-xs uppercase tracking-[0.2em] text-brandBlack">
+                <a href="#services" class="hover:text-primary transition-colors">Services</a>
+                <a href="#portfolio" class="hover:text-primary transition-colors">Portfolio</a>
+                <a href="#faq" class="hover:text-primary transition-colors">FAQ</a>
+                <a href="#contact" class="hover:text-primary transition-colors">Contact</a>
+            </div>
+
+            <a href="#contact" class="bg-primary text-white px-8 py-3 rounded-full text-xs font-bold uppercase tracking-widest hover:brightness-125 transition-all shadow-lg active:scale-95">
+                Get Estimate
+            </a>
+        </div>
+    </nav>
+
+    <header class="relative min-h-screen flex items-center pt-32 overflow-hidden px-6">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-16 items-center w-full">
+            <div class="lg:col-span-7">
+                <span class="inline-block bg-emerald-100 text-primary px-6 py-2 rounded-lg text-xs font-black uppercase tracking-[0.3em] mb-8">Est. 2004 | Residential & Commercial</span>
+                <h1 class="font-heading text-6xl md:text-8xl font-extrabold leading-[0.95] mb-8 text-brandBlack tracking-tighter">
+                    Crafting <span class="text-primary italic">Excellence</span> <br>In Every Detail.
+                </h1>
+                <p class="text-xl text-brandGray mb-12 max-w-xl leading-relaxed font-medium">
+                    Anthony DeVivo General Construction provides world-class building solutions across the tri-state area. From complex commercial build-outs to bespoke luxury renovations, we deliver on time and above standard.
+                </p>
+                <div class="flex flex-wrap gap-8 text-sm font-bold text-primary uppercase tracking-widest">
+                    <span class="flex items-center gap-2 bg-white px-4 py-2 rounded-xl shadow-sm"><i class="fas fa-shield-check"></i> Bonded</span>
+                    <span class="flex items-center gap-2 bg-white px-4 py-2 rounded-xl shadow-sm"><i class="fas fa-hammer"></i> Licensed</span>
+                    <span class="flex items-center gap-2 bg-white px-4 py-2 rounded-xl shadow-sm"><i class="fas fa-medal"></i> Guaranteed</span>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 relative">
+                <!-- Large Morphism Tile -->
+                <div class="bg-white p-3 rounded-[3rem] shadow-2xl overflow-hidden tile-shadow border border-white/50">
+                    <img src="image_9eacfa.jpg" alt="Construction Work" class="w-full h-[600px] object-cover rounded-[2.5rem]" onerror="this.src='https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=2070&auto=format&fit=crop'">
+                </div>
+                <!-- Floating Trust Badge -->
+                <div class="absolute -bottom-6 -left-6 glass p-8 rounded-[2.5rem] shadow-2xl max-w-[280px]">
+                    <div class="flex items-center gap-4 mb-3">
+                        <div class="w-12 h-12 bg-primary text-white rounded-2xl flex items-center justify-center shadow-lg">
+                            <i class="fas fa-trophy text-xl"></i>
+                        </div>
+                        <span class="font-bold text-sm uppercase tracking-wider text-brandBlack">20+ Years Experience</span>
+                    </div>
+                    <p class="text-xs text-brandGray font-medium leading-relaxed">Trusted by the region's top architects for precise execution.</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="services" class="py-32 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-24 gap-8">
+                <div class="max-w-2xl">
+                    <span class="text-primary font-black uppercase tracking-[0.4em] text-xs">Our Capabilities</span>
+                    <h2 class="font-heading text-5xl md:text-6xl font-extrabold mt-6 text-brandBlack leading-tight">Mastery in all <br><span class="text-primary italic">Verticals.</span></h2>
+                </div>
+                <p class="text-brandGray max-w-sm text-lg font-medium">We maintain in-house crews for every stage of the lifecycle, ensuring consistent quality and cost control.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Service Tiles -->
+                <div class="bg-white p-12 rounded-[3.5rem] tile-shadow group border border-gray-100 flex flex-col justify-between h-full">
+                    <div>
+                        <div class="w-20 h-20 bg-emerald-50 rounded-[1.5rem] flex items-center justify-center text-primary mb-12 transition-all group-hover:bg-primary group-hover:text-white">
+                            <i class="fas fa-home-lg text-3xl"></i>
+                        </div>
+                        <h4 class="font-heading text-2xl font-bold mb-6 text-brandBlack uppercase tracking-tight">Residential</h4>
+                        <p class="text-brandGray text-sm leading-relaxed font-medium mb-10">Luxury estates, second-story additions, and custom structural framing with museum-grade finishing.</p>
+                    </div>
+                    <a href="#" class="text-primary font-bold text-xs uppercase tracking-widest flex items-center gap-2">Explore Portfolio <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <div class="bg-white p-12 rounded-[3.5rem] tile-shadow group border border-gray-100 flex flex-col justify-between h-full">
+                    <div>
+                        <div class="w-20 h-20 bg-emerald-50 rounded-[1.5rem] flex items-center justify-center text-primary mb-12 transition-all group-hover:bg-primary group-hover:text-white">
+                            <i class="fas fa-building text-3xl"></i>
+                        </div>
+                        <h4 class="font-heading text-2xl font-bold mb-6 text-brandBlack uppercase tracking-tight">Commercial</h4>
+                        <p class="text-brandGray text-sm leading-relaxed font-medium mb-10">Retail build-outs, corporate office spaces, and facility expansions designed for high operational uptime.</p>
+                    </div>
+                    <a href="#" class="text-primary font-bold text-xs uppercase tracking-widest flex items-center gap-2">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <div class="bg-white p-12 rounded-[3.5rem] tile-shadow group border border-gray-100 flex flex-col justify-between h-full">
+                    <div>
+                        <div class="w-20 h-20 bg-emerald-50 rounded-[1.5rem] flex items-center justify-center text-primary mb-12 transition-all group-hover:bg-primary group-hover:text-white">
+                            <i class="fas fa-tools text-3xl"></i>
+                        </div>
+                        <h4 class="font-heading text-2xl font-bold mb-6 text-brandBlack uppercase tracking-tight">Renovation</h4>
+                        <p class="text-brandGray text-sm leading-relaxed font-medium mb-10">Restoring historic charm while integrating modern structural integrity and high-efficiency systems.</p>
+                    </div>
+                    <a href="#" class="text-primary font-bold text-xs uppercase tracking-widest flex items-center gap-2">View Projects <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <div class="bg-white p-12 rounded-[3.5rem] tile-shadow group border border-gray-100 flex flex-col justify-between h-full">
+                    <div>
+                        <div class="w-20 h-20 bg-emerald-50 rounded-[1.5rem] flex items-center justify-center text-primary mb-12 transition-all group-hover:bg-primary group-hover:text-white">
+                            <i class="fas fa-compass-drafting text-3xl"></i>
+                        </div>
+                        <h4 class="font-heading text-2xl font-bold mb-6 text-brandBlack uppercase tracking-tight">Consulting</h4>
+                        <p class="text-brandGray text-sm leading-relaxed font-medium mb-10">Project feasibility studies, site analysis, and precise cost-estimation for developers and owners.</p>
+                    </div>
+                    <a href="#" class="text-primary font-bold text-xs uppercase tracking-widest flex items-center gap-2">Our Process <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-primary text-white py-24 px-6 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
+        <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-16 relative z-10">
+            <div class="text-center">
+                <div class="text-5xl font-heading font-extrabold mb-4">98%</div>
+                <p class="text-emerald-200 font-bold uppercase tracking-widest text-[10px]">Client Recommendation Rate</p>
+            </div>
+            <div class="text-center">
+                <div class="text-5xl font-heading font-extrabold mb-4">$500M+</div>
+                <p class="text-emerald-200 font-bold uppercase tracking-widest text-[10px]">Total Project Value Delivered</p>
+            </div>
+            <div class="text-center">
+                <div class="text-5xl font-heading font-extrabold mb-4">150+</div>
+                <p class="text-emerald-200 font-bold uppercase tracking-widest text-[10px]">Certified Master Craftsmen</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="py-32 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-24">
+                <span class="text-primary font-black uppercase tracking-[0.3em] text-xs">Recently Completed</span>
+                <h2 class="font-heading text-5xl font-extrabold mt-6 text-brandBlack uppercase tracking-tighter">Iconic Builds</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Portfolio Item -->
+                <div class="group relative rounded-[3rem] overflow-hidden tile-shadow h-[500px]">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1000" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Estate">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brandBlack via-transparent to-transparent opacity-0 group-hover:opacity-90 transition-opacity p-12 flex flex-col justify-end">
+                        <span class="text-primary font-black text-xs uppercase mb-3">Greenwich, CT</span>
+                        <h4 class="text-white font-heading text-3xl font-bold mb-4">Modern Hillside Estate</h4>
+                        <p class="text-gray-400 text-sm mb-6">A 12,000 sq ft structural marvel with integrated smart systems.</p>
+                        <button class="bg-primary text-white w-full py-4 rounded-2xl font-bold uppercase text-[10px]">View Case Study</button>
+                    </div>
+                </div>
+
+                <div class="group relative rounded-[3rem] overflow-hidden tile-shadow h-[500px]">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=1000" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Office">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brandBlack via-transparent to-transparent opacity-0 group-hover:opacity-90 transition-opacity p-12 flex flex-col justify-end">
+                        <span class="text-primary font-black text-xs uppercase mb-3">Manhattan, NY</span>
+                        <h4 class="text-white font-heading text-3xl font-bold mb-4">Tech HQ Build-out</h4>
+                        <p class="text-gray-400 text-sm mb-6">Ultra-modern open floor workspace for a Fortune 500 company.</p>
+                        <button class="bg-primary text-white w-full py-4 rounded-2xl font-bold uppercase text-[10px]">View Case Study</button>
+                    </div>
+                </div>
+
+                <div class="group relative rounded-[3rem] overflow-hidden tile-shadow h-[500px]">
+                    <img src="https://images.unsplash.com/photo-1600607687940-c52df0a43b0c?auto=format&fit=crop&q=80&w=1000" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Renovation">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brandBlack via-transparent to-transparent opacity-0 group-hover:opacity-90 transition-opacity p-12 flex flex-col justify-end">
+                        <span class="text-primary font-black text-xs uppercase mb-3">The Hamptons</span>
+                        <h4 class="text-white font-heading text-3xl font-bold mb-4">Coastal Heritage Restoration</h4>
+                        <p class="text-gray-400 text-sm mb-6">Complete exterior and interior restoration of a historic estate.</p>
+                        <button class="bg-primary text-white w-full py-4 rounded-2xl font-bold uppercase text-[10px]">View Case Study</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="py-32 px-6 bg-emerald-50/50">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-20">
+                <span class="text-primary font-black uppercase tracking-[0.4em] text-xs">Transparency First</span>
+                <h2 class="font-heading text-4xl font-extrabold mt-6 text-brandBlack uppercase tracking-tighter">Client Resources</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- FAQ Item -->
+                <div class="bg-white rounded-3xl tile-shadow border border-gray-100 overflow-hidden cursor-pointer" onclick="this.querySelector('.accordion-content').style.maxHeight = this.querySelector('.accordion-content').style.maxHeight === '500px' ? '0' : '500px'">
+                    <div class="p-8 flex justify-between items-center group">
+                        <h4 class="font-bold text-lg text-brandBlack transition-colors group-hover:text-primary">What is your typical project timeline?</h4>
+                        <div class="w-10 h-10 bg-emerald-50 rounded-full flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+                            <i class="fas fa-plus text-xs"></i>
+                        </div>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="p-8 pt-0 border-t border-gray-50">
+                            <p class="text-brandGray leading-relaxed font-medium">Timeline varies significantly based on scope (Residential vs. Commercial). However, every contract includes a detailed Phase Milestone schedule. Residential builds typically range 8-14 months, while commercial build-outs range 3-6 months depending on permitting.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl tile-shadow border border-gray-100 overflow-hidden cursor-pointer" onclick="this.querySelector('.accordion-content').style.maxHeight = this.querySelector('.accordion-content').style.maxHeight === '500px' ? '0' : '500px'">
+                    <div class="p-8 flex justify-between items-center group">
+                        <h4 class="font-bold text-lg text-brandBlack transition-colors group-hover:text-primary">Are you fully licensed for all construction phases?</h4>
+                        <div class="w-10 h-10 bg-emerald-50 rounded-full flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+                            <i class="fas fa-plus text-xs"></i>
+                        </div>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="p-8 pt-0 border-t border-gray-50">
+                            <p class="text-brandGray leading-relaxed font-medium">Yes. Anthony DeVivo General Construction holds master licenses for general contracting, electrical, and mechanical works across the Tri-State region. We are fully bonded and maintain $5M in liability insurance for enterprise safety.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl tile-shadow border border-gray-100 overflow-hidden cursor-pointer" onclick="this.querySelector('.accordion-content').style.maxHeight = this.querySelector('.accordion-content').style.maxHeight === '500px' ? '0' : '500px'">
+                    <div class="p-8 flex justify-between items-center group">
+                        <h4 class="font-bold text-lg text-brandBlack transition-colors group-hover:text-primary">How do you handle budget overruns or change orders?</h4>
+                        <div class="w-10 h-10 bg-emerald-50 rounded-full flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+                            <i class="fas fa-plus text-xs"></i>
+                        </div>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="p-8 pt-0 border-t border-gray-50">
+                            <p class="text-brandGray leading-relaxed font-medium">We utilize a "Transparent Quote" system. Change orders are documented and approved via our client portal before execution. We maintain a strict adherence to initial blueprints to minimize variance, aiming for less than 3% budget drift on major builds.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="bg-brandBlack pt-32 pb-12 text-white px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-16 pb-20 border-b border-white/5 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <img src="https://anthonydevivosgeneralconstruction.lovable.app/assets/logo-BYRwwn3X.png" alt="Logo" class="h-12 w-auto mb-10 brightness-[100] grayscale" onerror="this.src='https://placehold.co/200x80/064e3b/white?text=DeVivo+Const'">
+                    <p class="text-gray-400 max-w-sm leading-relaxed font-medium">
+                        Redefining the regional landscape through precision engineering and architectural integrity. A legacy of excellence in general construction.
+                    </p>
+                    <div class="flex gap-6 mt-10 text-2xl text-primary">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-facebook-square"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h5 class="text-primary font-bold uppercase tracking-[0.4em] text-[10px] mb-8">Service Hubs</h5>
+                    <ul class="space-y-4 text-sm font-medium text-gray-400">
+                        <li>New York City</li>
+                        <li>Westchester County</li>
+                        <li>Greenwich, CT</li>
+                        <li>Long Island & Hamptons</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h5 class="text-primary font-bold uppercase tracking-[0.4em] text-[10px] mb-8">Contact HQ</h5>
+                    <ul class="space-y-6 text-sm font-medium text-gray-400">
+                        <li><i class="fas fa-phone-alt mr-3 text-primary"></i> (555) 012-3456</li>
+                        <li><i class="fas fa-envelope mr-3 text-primary"></i> project@devivoconstruction.com</li>
+                        <li><i class="fas fa-map-marker-alt mr-3 text-primary"></i> 450 Corporate Plaza, NY</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8 text-[10px] font-black uppercase tracking-[0.5em] text-gray-600">
+                <p>© 2026 Anthony DeVivo Construction LLC. ALL RIGHTS RESERVED.</p>
+                <div class="flex gap-10">
+                    <a href="#" class="hover:text-white transition-colors">Safety Ethics</a>
+                    <a href="#" class="hover:text-white transition-colors">Privacy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- STICKY ACTION BUTTON -->
+    <div class="fixed bottom-10 right-10 z-[100]">
+        <a href="tel:5550123456" class="w-20 h-20 bg-primary text-white rounded-[1.8rem] flex items-center justify-center shadow-[0_20px_50px_rgba(6,78,59,0.4)] hover:scale-110 hover:-rotate-6 transition-all group active:scale-95">
+            <i class="fas fa-phone-alt text-2xl"></i>
+            <span class="absolute right-24 glass text-brandBlack border-none font-bold py-3 px-6 rounded-2xl text-[11px] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-2xl pointer-events-none">Start Conversation</span>
+        </a>
+    </div>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('py-2');
+            } else {
+                nav.classList.remove('py-2');
+            }
+        });
+    </script>
+
+</body>
+</html>
